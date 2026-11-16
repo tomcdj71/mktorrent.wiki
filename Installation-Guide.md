@@ -3,18 +3,20 @@
 This guide provides detailed instructions for installing MKTorrent on your system.
 
 ## Table of Contents
-- [Prerequisites](#prerequisites)
-- [Quick Installation](#quick-installation)
-- [Detailed Installation](#detailed-installation)
-  - [Building from Source](#building-from-source)
-  - [Package Installation](#package-installation)
-- [Configuration Options](#configuration-options)
-- [Verification](#verification)
-- [Troubleshooting](#troubleshooting)
+
+*   [Prerequisites](#prerequisites)
+*   [Quick Installation](#quick-installation)
+*   [Detailed Installation](#detailed-installation)
+    *   [Building from Source](#building-from-source)
+    *   [Package Installation](#package-installation)
+*   [Configuration Options](#configuration-options)
+*   [Verification](#verification)
+*   [Troubleshooting](#troubleshooting)
 
 ## Prerequisites
 
 ### Required Dependencies
+
 | Dependency | Minimum Version | Purpose |
 |------------|----------------|----------|
 | CMake | 3.20 | Build system |
@@ -22,6 +24,7 @@ This guide provides detailed instructions for installing MKTorrent on your syste
 | POSIX threads | - | Multi-threading support |
 
 ### Optional Dependencies
+
 | Dependency | Purpose | Benefit |
 |------------|---------|----------|
 | OpenSSL | SHA-1 implementation | Faster hashing |
@@ -29,6 +32,7 @@ This guide provides detailed instructions for installing MKTorrent on your syste
 ### Installing Dependencies
 
 **Ubuntu/Debian:**
+
 ```bash
 # Required dependencies
 sudo apt-get update
@@ -50,11 +54,13 @@ sudo apt-get install libssl-dev
 | Multi-Threaded | OFF | ON | Systems without OpenSSL | `wget "https://github.com/tomcdj71/mktorrent/releases/latest/download/mktorrent_1.4.2_openssl-OFF_pthreads-ON-ubuntu-latest_amd64.deb"` |
 
 After downloading, install the package:
+
 ```bash
 sudo dpkg -i mktorrent_*.deb
 ```
 
 ### From Source (Quick)
+
 ```bash
 git clone https://github.com/tomcdj71/mktorrent.git
 cd mktorrent
@@ -67,55 +73,58 @@ sudo cmake --install build
 
 ### Building from Source
 
-1. **Clone the Repository**
-   ```bash
-   git clone https://github.com/tomcdj71/mktorrent.git
-   cd mktorrent
-   ```
+1.  **Clone the Repository**
+    ```bash
+    git clone https://github.com/tomcdj71/mktorrent.git
+    cd mktorrent
+    ```
 
-2. **Configure the Build**
-   
-   Basic configuration:
-   ```bash
-   cmake -B build
-   ```
+2.  **Configure the Build**
 
-   Advanced configuration:
-   ```bash
-   cmake -B build \
-     -DCMAKE_BUILD_TYPE=Release \
-     -DMKTORRENT_OPENSSL=ON \
-     -DMKTORRENT_PTHREADS=ON \
-     -DMKTORRENT_LONG_OPTIONS=ON
-   ```
+    Basic configuration:
 
-3. **Build the Project**
-   ```bash
-   cmake --build build
-   ```
+    ```bash
+    cmake -B build
+    ```
 
-4. **Install (Optional)**
-   ```bash
-   sudo cmake --install build
-   ```
+    Advanced configuration:
+
+    ```bash
+    cmake -B build \
+      -DCMAKE_BUILD_TYPE=Release \
+      -DMKTORRENT_OPENSSL=ON \
+      -DMKTORRENT_PTHREADS=ON \
+      -DMKTORRENT_LONG_OPTIONS=ON
+    ```
+
+3.  **Build the Project**
+    ```bash
+    cmake --build build
+    ```
+
+4.  **Install (Optional)**
+    ```bash
+    sudo cmake --install build
+    ```
 
 ### Package Installation
 
 #### Ubuntu/Debian
-1. **Download Package**
-   - From [releases page](https://github.com/tomcdj71/mktorrent/releases), or
-   - Using wget:
-     ```bash
-     VERSION="1.4.2" \
-     OPENSSL="ON" \
-     PTHREADS="ON" 
-     wget https://github.com/tomcdj71/mktorrent/releases/download/v${VERSION}/mktorrent_${VERSION}_openssl-${OPENSSL}_pthreads-${PTHREADS}-ubuntu-latest_amd64.deb
-     ```
 
-2. **Install Package**
-   ```bash
-   sudo dpkg -i mktorrent_*_amd64.deb
-   ```
+1.  **Download Package**
+    *   From [releases page](https://github.com/tomcdj71/mktorrent/releases), or
+    *   Using wget:
+        ```bash
+        VERSION="1.4.2" \
+        OPENSSL="ON" \
+        PTHREADS="ON" 
+        wget https://github.com/tomcdj71/mktorrent/releases/download/v${VERSION}/mktorrent_${VERSION}_openssl-${OPENSSL}_pthreads-${PTHREADS}-ubuntu-latest_amd64.deb
+        ```
+
+2.  **Install Package**
+    ```bash
+    sudo dpkg -i mktorrent_*_amd64.deb
+    ```
 
 ## Configuration Options
 
@@ -135,6 +144,7 @@ sudo cmake --install build
 ### Example Configurations
 
 **Maximum Performance:**
+
 ```bash
 cmake -B build \
   -DCMAKE_BUILD_TYPE=Release \
@@ -143,6 +153,7 @@ cmake -B build \
 ```
 
 **Minimal Build:**
+
 ```bash
 cmake -B build \
   -DMKTORRENT_OPENSSL=OFF \
@@ -170,41 +181,38 @@ mktorrent -a http://example.com/announce -o test.torrent test_file
 ### Common Issues and Solutions
 
 #### 1. CMake Configuration Fails
-```
-Problem: CMake command not found
-Solution: sudo apt-get install cmake
-```
+
+    Problem: CMake command not found
+    Solution: sudo apt-get install cmake
 
 #### 2. Build Fails with OpenSSL Errors
-```
-Problem: OpenSSL development files missing
-Solution: sudo apt-get install libssl-dev
-```
+
+    Problem: OpenSSL development files missing
+    Solution: sudo apt-get install libssl-dev
 
 #### 3. Threading Support Issues
-```
-Problem: POSIX threads not found
-Solution: sudo apt-get install libc6-dev
-```
+
+    Problem: POSIX threads not found
+    Solution: sudo apt-get install libc6-dev
 
 ### Getting Help
 
 If you encounter problems:
 
-1. **Check Prerequisites**
-   - Verify all required dependencies are installed
-   - Ensure minimum versions are met
+1.  **Check Prerequisites**
+    *   Verify all required dependencies are installed
+    *   Ensure minimum versions are met
 
-2. **Gather Information**
-   - System information
-   - Complete error messages
-   - Build logs
+2.  **Gather Information**
+    *   System information
+    *   Complete error messages
+    *   Build logs
 
-3. **Seek Help**
-   1. Check the [FAQ](FAQ) page
-   2. Search [existing issues](https://github.com/tomcdj71/mktorrent/issues)
-   3. Open a new issue with:
-      - Detailed system information
-      - Complete error messages
-      - Steps to reproduce
-      - Build configuration used 
+3.  **Seek Help**
+    1.  Check the [FAQ](FAQ) page
+    2.  Search [existing issues](https://github.com/tomcdj71/mktorrent/issues)
+    3.  Open a new issue with:
+        *   Detailed system information
+        *   Complete error messages
+        *   Steps to reproduce
+        *   Build configuration used

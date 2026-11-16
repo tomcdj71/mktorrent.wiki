@@ -3,68 +3,86 @@
 ## Basic Syntax
 
 ```bash
-mktorrent [options] <target>
+mktorrent [options] <target> [target...]
 ```
 
-Where `<target>` is the file or directory to create a torrent from.
+Where each `<target>` is a file or directory to include. Announce URLs are optional (DHT-only torrents are supported).
 
 ## Common Options
 
 | Short | Long Option | Description | Example |
 |-------|------------|-------------|----------|
-| `-a` | `--announce` | Tracker's announce URL (required) | `-a http://tracker.example.com/announce` |
+| `-a` | `--announce` | Tracker's announce URL (optional; repeatable) | `-a http://tracker.example.com/announce` |
 | `-o` | `--output` | Output file name | `-o my.torrent` |
-| `-l` | `--piece-length` | Set piece length (default: auto) | `-l 20` (1MB pieces) |
+| `-l` | `--piece-length` | Piece length as power of two: `2^n` bytes (15–28; default: auto) | `-l 20` (1 MiB pieces) |
 | `-p` | `--private` | Make torrent private | `-p` |
 | `-c` | `--comment` | Add comment | `-c "My torrent"` |
-| `-n` | `--name` | Set torrent name (default: basename) | `-n "Custom Name"` |
+| `-n` | `--name` | Set torrent name (default: basename; required with multiple targets / `--from-file`) | `-n "Custom Name"` |
 | `-s` | `--source` | Set source flag for private trackers | `-s "MY-GROUP"` |
-| `-t` | `--threads` | Set number of threads for hashing | `-t 4` |
+| `-t` | `--threads` | Set number of threads for hashing (max 64) | `-t 4` |
 | `-v` | `--verbose` | Be verbose | `-v` |
+| `-q` | `--quiet` | Suppress progress/success messages | `-q` |
+| `-j` / `-J` | `--json` | Print a JSON summary on stdout after success | `--json` |
 | `-h` | `--help` | Show help | `-h` |
+| `-V` | `--version` | Show version | `-V` |
 
 ## Advanced Options
 
 | Short | Long Option | Description | Example |
 |-------|------------|-------------|----------|
 | `-w` | `--web-seed` | Add web seed URLs | `-w http://direct.example.com/file` |
-| `-x` | `--exclude` | Exclude files matching pattern | `-x "*.txt"` |
+| `-e` | `--exclude` | Exclude files matching pattern | `-e "*.txt"` |
 | `-f` | `--force` | Overwrite output file | `-f` |
-| | `--no-creation-date` | Don't write creation date | `--no-creation-date` |
-| | `--no-created-by` | Don't write created by | `--no-created-by` |
-| | `--cross-seed` | Ensure unique info hash | `--cross-seed` |
+| `-d` | `--no-date` | Don't write creation date | `--no-date` |
+| `-D` | `--no-created-by` | Don't write created by | `--no-created-by` |
+| `-x` | `--cross-seed` | Ensure unique info hash | `--cross-seed` |
+| | `--from-file` | Read target paths from a file (one per line) | `--from-file list.txt` |
+| | `--no-follow-symlinks` | Skip symbolic links instead of following them | `--no-follow-symlinks` |
+| | `--direct-io` | Opt-in O\_DIRECT for large files | `--direct-io` |
 
 ## Piece Length
 
-The piece length is automatically chosen based on the total size:
+`-l` / `--piece-length` takes an **exponent** `n` such that the piece size is `2^n` bytes (not a byte count).
 
-| Total Size | Piece Length |
-|------------|-------------|
-| ≤ 50MB | 15 (32KB) |
-| ≤ 100MB | 16 (64KB) |
-| ≤ 200MB | 17 (128KB) |
-| ≤ 400MB | 18 (256KB) |
-| ≤ 800MB | 19 (512KB) |
-| ≤ 1.6GB | 20 (1MB) |
-| ≤ 3.2GB | 21 (2MB) |
-| ≤ 6.4GB | 22 (4MB) |
-| > 6.4GB | 23 (8MB) |
+The piece length is automatically chosen based on the total size when `-l` is omitted:
 
-You can override this with the `-l` option.
+| Total Size | Exponent | Piece Length |
+|------------|----------|--------------|
+| ≤ 50MB | 15 | 32 KiB |
+| ≤ 100MB | 16 | 64 KiB |
+| ≤ 200MB | 17 | 128 KiB |
+| ≤ 400MB | 18 | 256 KiB |
+| ≤ 800MB | 19 | 512 KiB |
+| ≤ 1.6GB | 20 | 1 MiB |
+| ≤ 3.2GB | 21 | 2 MiB |
+| ≤ 6.4GB | 22 | 4 MiB |
+| > 6.4GB | 23 | 8 MiB |
+
+## Exit Status
+
+| Code | Meaning |
+|------|---------|
+| 0 | Success |
+| 1 | Usage or argument error |
+| 2 | I/O, hashing, or write failure |
+| 130 | Interrupted by SIGINT |
 
 ## Examples
 
-1. Create a basic torrent:
+1.  Create a basic torrent:
+
 ```bash
 mktorrent -a http://tracker.example.com/announce path/to/files/
 ```
 
-2. Create a private torrent with custom piece length:
+2.  Create a private torrent with custom piece length (2 MiB pieces):
+
 ```bash
 mktorrent -a http://tracker.example.com/announce -p -l 21 -o release.torrent path/to/files/
 ```
 
-3. Create a torrent with multiple trackers and web seeds:
+3.  Create a torrent with multiple trackers and web seeds:
+
 ```bash
 mktorrent -a http://tracker1.example.com/announce \
           -a http://tracker2.example.com/announce \
@@ -73,7 +91,20 @@ mktorrent -a http://tracker1.example.com/announce \
           path/to/files/
 ```
 
-4. Create a torrent for a private tracker with source flag:
+4.  Create a torrent and emit JSON for scripting/automation:
+
+```bash
+mktorrent --json -a http://tracker.example.com/announce -o out.torrent path/to/file
+```
+
+5.  Create a DHT-only torrent (no announce):
+
+```bash
+mktorrent -o dht.torrent path/to/file
+```
+
+6.  Create a torrent for a private tracker with source flag:
+
 ```bash
 mktorrent -a http://private-tracker.example.com/announce \
           -p \
@@ -83,10 +114,17 @@ mktorrent -a http://private-tracker.example.com/announce \
           path/to/files/
 ```
 
-5. Create a torrent with multiple threads and verbose output:
+7.  Create a torrent with multiple threads and verbose output:
+
 ```bash
 mktorrent -a http://tracker.example.com/announce \
           -t 4 \
           -v \
           path/to/files/
-``` 
+```
+
+8.  Multiple targets (requires `-n`):
+
+```bash
+mktorrent -n my-release -o out.torrent file1.iso file2.iso
+```
