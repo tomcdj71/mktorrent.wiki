@@ -7,19 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## \[Unreleased]
 
-### Fixed
-
-*   Documents `-l` / `--piece-length` as a power-of-two exponent (not a byte count) in the man page and docs
-*   Aligns man page, help text, and Command-Line-Options.md on long option names
-*   Corrects project homepage URL to `https://github.com/tomcdj71/mktorrent`
-
-### Added
-
-*   Quiet mode, stable exit codes, richer JSON create summary with info hash
-*   Multiple targets / `--from-file`, `--no-follow-symlinks`, `--direct-io`
-*   Buffered I/O by default with optional direct I/O; higher thread cap (64)
-*   CI runs the non-performance test suite
-
 ## \[v1.4.2] - 2025-04-09
 
 ### Fixed
