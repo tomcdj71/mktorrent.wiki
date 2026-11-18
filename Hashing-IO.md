@@ -47,14 +47,14 @@ Piece hashing in the pthread worker pool can use one of:
 | Backend | When | Notes |
 |---------|------|--------|
 | **OpenSSL** | `--sha1=auto` (default) when OpenSSL is linked; or `--sha1=openssl` | `SHA1()` from libcrypto. |
-| **ISA-L Crypto** (`libisal_crypto`) | Build linked with `USE_ISAL` and `--sha1=isal` | Multi-buffer SHA-1 (`sha1_mb` / `ISAL_HASH_ENTIRE`). Same digests as OpenSSL. |
+| **ISA-L Crypto** (`libisal_crypto`) | Build linked with `USE_ISAL` and `--sha1=isal` | Multi-buffer `sha1_mb`: workers wait for a full wave (up to 16 pieces), then one `HASH_ENTIRE` submit/flush. Same digests as OpenSSL. Hash workers capped at **1–2**. |
 | **Bundled** `sha1.c` | `MKTORRENT_OPENSSL=OFF` | Used when OpenSSL is not linked; `--sha1=openssl` selects this in that build. |
 
 Info-dict hashing (tiny) stays on OpenSSL/bundled. Non-pthread builds do not use ISA-L.
 
 Optional dependency: install **isa-l\_crypto** (not the storage-only `libisal`) and leave `MKTORRENT_ISAL` unset so CMake auto-enables it on Linux when `pkg-config` finds `libisal_crypto`. Force with `-DMKTORRENT_ISAL=ON` / `OFF`.
 
-`-V` / `--version` and verbose mode print the active piece backend (`sha1=isal|openssl|bundled`).
+`-V` / `--version` and verbose mode print the active piece backend (`sha1=isal|openssl|bundled`). Verbose also notes when ISA-L caps `-t` to 1–2 workers.
 
 ### CPU-bound tmpfs protocol
 
@@ -67,13 +67,13 @@ BENCH_SHA1_TMPFS=1 BENCH_TMPFS_MB=2048 PERFORMANCE_TESTS=1 \
 # or drive bench_hash.sh after sourcing the test framework
 ```
 
-Recipe: random file on **tmpfs** (`/dev/shm` or a dedicated tmpfs mount; prefer **≥2 GiB** when RAM allows; warm page-cache on disk is a fallback), piece length **1 MiB** (`-l 20`), threads **1 / 2 / 4 / nproc**, same binary with `--sha1=openssl` vs `--sha1=isal`. Keep ISA-L as `--sha1=auto` only when median MiB/s gain is **≥15%** at `-t 1` or `-t $(nproc)`.
+Recipe: random file on **tmpfs** (`/dev/shm` or a dedicated tmpfs mount; prefer **≥2 GiB** when RAM allows; warm page-cache on disk is a fallback), piece length **1 MiB** (`-l 20`), same binary with `--sha1=openssl -t 1` vs `--sha1=isal` (and openssl `-t $(nproc)`). Keep ISA-L as `--sha1=auto` only when median MiB/s gain is **≥15%** at `-t 1` or at the openssl full-thread setting.
 
-On a warm **2 GiB** / 1 MiB-piece host sample, single-piece ISA-L was slower than OpenSSL at `-t 1` and `-t $(nproc)`, so **`auto` stays on OpenSSL**; use `--sha1=isal` to force the ISA-L path when experimenting.
+On a warm **2 GiB** / 1 MiB-piece host sample after multi-buffer batching, ISA-L was still behind OpenSSL (~1060 vs ~1400 MiB/s at `-t 1`; openssl `-t $(nproc)` ~1890). A standalone batch-16 microbench on the same CPU was ~1290 vs ~1440 MiB/s OpenSSL — so **`auto` stays on OpenSSL**; use `--sha1=isal` to force the batched path when experimenting on other CPUs.
 
 ## SHA-1 throughput
 
-On a warm **200 MiB** buffered run (no io\_uring), median scaling from `-t 1` to `-t $(nproc)` was about **1.4×**. OpenSSL builds already outpace the bundled `sha1.c` (about **2×** on the same host). On tmpfs CPU-bound loads, optional ISA-L can add further headroom when the ≥15 % keep rule holds.
+On a warm **200 MiB** buffered run (no io\_uring), median scaling from `-t 1` to `-t $(nproc)` was about **1.4×**. OpenSSL builds already outpace the bundled `sha1.c` (about **2×** on the same host). Optional ISA-L multi-buffer is available via `--sha1=isal` but did not meet the ≥15 % keep rule on the measured hosts.
 
 ## Many small files
 

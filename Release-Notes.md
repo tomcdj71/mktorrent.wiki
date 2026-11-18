@@ -7,13 +7,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## \[Unreleased]
 
+### Changed
+
+*   batch ISA-L piece hashing in multi-buffer waves (auto stays OpenSSL)
+
+## \[v1.8.0] - 2026-11-18
+
 ### Added
 
-*   optional ISA-L Crypto SHA-1 for piece hashing (`--sha1=auto|openssl|isal`)
+*   add optional ISA-L Crypto SHA-1 piece backend
+*   add opt-in io\_uring depth and SQPOLL knobs
+*   add --include patterns and --skip-hidden
+*   add DHT nodes and human piece-length sizes
+
+### Fixed
+
+*   close S3 path, pattern, and JSON gaps
 
 ### Changed
 
-*   document ISA-L backends, tmpfs CPU bench, and CMake `MKTORRENT_ISAL`
+*   add openssl+pthreads ISA-L matrix cell
+*   document optional ISA-L SHA-1 backends and benches
+*   cover --sha1 parity and sha1-isal bench modes
+*   auto-detect optional isa-l\_crypto for piece SHA-1
+*   align man, README, and guides with current CLI
+*   drop plan/wave wording from hashing notes
+*   ignore local build-no-ssl CMake tree
+*   document io\_uring depth/SQPOLL and spot benches
+*   cover io\_uring knobs and optional bench modes
+*   record warm SHA-1 scaling NO-GO
+*   record many-small-files open-ahead NO-GO
+*   document include/skip-hidden and cover in CLI tests
+*   cover -l 1M parity and DHT --node embedding
+*   document --node and human -l sizes
+*   cover S3 path encoding, pattern caps, and JSON UTF-8
+*   document S3 force, SHA-1, and OpenSSL notes
 
 ## \[v1.7.1] - 2026-11-18
 
@@ -393,11 +421,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 Initial release
 
-## Changes between v1.7.0 and v1.7.1
+## Changes between v1.7.1 and v1.8.0
 
-*   chore(release): v1.7.1
-*   docs: document S2 security caps and mmap limits
-*   test: cover S2 caps, from-file overflow, and no-follow
-*   ci: enable liburing builds and real deb Depends
-*   fix: harden path walk, input caps, and large-file I/O
-*   chore: ignore local build-no-iou CMake tree
+*   chore(release): v1.8.0
+*   ci: add openssl+pthreads ISA-L matrix cell
+*   docs: document optional ISA-L SHA-1 backends and benches
+*   test: cover --sha1 parity and sha1-isal bench modes
+*   feat: add optional ISA-L Crypto SHA-1 piece backend
+*   build: auto-detect optional isa-l\_crypto for piece SHA-1
+*   docs: align man, README, and guides with current CLI
+*   docs: drop plan/wave wording from hashing notes
+*   chore: ignore local build-no-ssl CMake tree
+*   docs: document io\_uring depth/SQPOLL and spot benches
+*   test: cover io\_uring knobs and optional bench modes
+*   feat: add opt-in io\_uring depth and SQPOLL knobs
+*   docs: record warm SHA-1 scaling NO-GO
+*   docs: record many-small-files open-ahead NO-GO
+*   docs: document include/skip-hidden and cover in CLI tests
+*   feat: add --include patterns and --skip-hidden
+*   test: cover -l 1M parity and DHT --node embedding
+*   docs: document --node and human -l sizes
+*   feat: add DHT nodes and human piece-length sizes
+*   test: cover S3 path encoding, pattern caps, and JSON UTF-8
+*   docs: document S3 force, SHA-1, and OpenSSL notes
+*   fix: close S3 path, pattern, and JSON gaps

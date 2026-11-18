@@ -49,7 +49,7 @@ Where each `<target>` is a file or directory to include. Announce URLs are optio
 | | `--io-uring` | Opt-in io\_uring piece reads (Linux + liburing) | `--io-uring` |
 | | `--io-uring-depth` | Ring depth 1–256 (default 32; requires `--io-uring`) | `--io-uring-depth=64` |
 | | `--io-uring-sqpoll` | Experimental `IORING_SETUP_SQPOLL` (requires `--io-uring`) | `--io-uring-sqpoll` |
-| | `--sha1` | Piece SHA-1 backend: `auto` (OpenSSL when linked), `openssl`, or `isal` (needs `USE_ISAL`) | `--sha1=isal` |
+| | `--sha1` | Piece SHA-1 backend: `auto` (OpenSSL), `openssl`, or `isal` (batched multi-buffer; needs `USE_ISAL`; workers capped 1–2) | `--sha1=isal` |
 
 ## Piece Length
 
