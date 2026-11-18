@@ -17,7 +17,7 @@ Where each `<target>` is a file or directory to include. Announce URLs are optio
 | `-l` | `--piece-length` | Piece length as power of two: `2^n` bytes (15–28; default: auto) | `-l 20` (1 MiB pieces) |
 | `-p` | `--private` | Make torrent private | `-p` |
 | `-c` | `--comment` | Add comment | `-c "My torrent"` |
-| `-n` | `--name` | Set torrent name (default: basename; required with multiple targets / `--from-file`) | `-n "Custom Name"` |
+| `-n` | `--name` | Set torrent name (default: basename; required with multiple targets / `--from-file` / `--stdin`) | `-n "Custom Name"` |
 | `-s` | `--source` | Set source flag for private trackers | `-s "MY-GROUP"` |
 | `-t` | `--threads` | Set number of threads for hashing (max 64) | `-t 4` |
 | `-v` | `--verbose` | Be verbose | `-v` |
@@ -31,12 +31,14 @@ Where each `<target>` is a file or directory to include. Announce URLs are optio
 | Short | Long Option | Description | Example |
 |-------|------------|-------------|----------|
 | `-w` | `--web-seed` | Add web seed URLs | `-w http://direct.example.com/file` |
-| `-e` | `--exclude` | Exclude files matching pattern | `-e "*.txt"` |
+| `-e` | `--exclude` | Exclude files matching basename or relative path | `-e "subdir/*.tmp"` |
 | `-f` | `--force` | Overwrite output file | `-f` |
 | `-d` | `--no-date` | Don't write creation date | `--no-date` |
 | `-D` | `--no-created-by` | Don't write created by | `--no-created-by` |
 | `-x` | `--cross-seed` | Ensure unique info hash | `--cross-seed` |
+| `-0` | `--null` | NUL-separate paths for `--from-file` / `--stdin` | `-0 --stdin` |
 | | `--from-file` | Read target paths from a file (one per line) | `--from-file list.txt` |
+| | `--stdin` | Read target paths from stdin | `--stdin -n name` |
 | | `--no-follow-symlinks` | Skip symbolic links instead of following them | `--no-follow-symlinks` |
 | | `--direct-io` | Opt-in O\_DIRECT for large files | `--direct-io` |
 

@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## \[Unreleased]
 
+## \[v1.6.0] - 2026-11-17
+
+### Added
+
+*   improve create UX, JSON summary, and CLI batch options
+*   add optional JSON summary on create
+
+### Changed
+
+*   automate semver release from conventional commits
+*   run the non-performance test suite on openssl+pthreads builds
+*   cover JSON, batch inputs, and updated exit codes
+*   document piece-length exponent and align CLI references
+*   bump GitHub Actions to current majors
+
 ## \[v1.4.2] - 2025-04-09
 
 ### Fixed
@@ -328,14 +343,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 Initial release
 
-## Changes between v1.4.5 and v1.5.0
+## Changes between v1.5.0 and v1.6.0
 
-*   ci: enhance release notes for build automation
-*   docs: restore man page
-*   docs: change homepage URLs to reflect repository ownership change
-*   chore: bump mktorrent version to 1.5.0
-*   fix: version flag call and refactors basename usage
-*   fixe: CMake test target and bumps version to 1.4.6
-*   fix: remove libssl3 dependency
-*   docs: add instructions for building a Debian package using FPM
-*   doc: update broken badge
+*   chore(release): v1.6.0
+*   ci: automate semver release from conventional commits
+*   ci: run the non-performance test suite on openssl+pthreads builds
+*   test: cover JSON, batch inputs, and updated exit codes
+*   feat: improve create UX, JSON summary, and CLI batch options
+*   docs: document piece-length exponent and align CLI references
+*   chore(ci): bump GitHub Actions to current majors
+*   feat: add optional JSON summary on create
