@@ -10,8 +10,12 @@
 ## Threading
 
 *   Default worker count is the number of online CPU cores, capped at **64**.
-*   Override with `-t` / `--threads`.
+*   Override with `-t` / `--threads` (must be an integer in **\[1, 64]**).
 *   On Linux, workers are pinned with `pthread_setaffinity_np` when possible (warning only on failure).
+
+## Security
+
+CLI threat model, symlink advice, and interrupt-safe io\_uring teardown: [Security](Security).
 
 ## Benchmarks
 
