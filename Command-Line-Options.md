@@ -14,7 +14,7 @@ Where each `<target>` is a file or directory to include. Announce URLs are optio
 |-------|------------|-------------|----------|
 | `-a` | `--announce` | Tracker's announce URL (optional; repeatable) | `-a http://tracker.example.com/announce` |
 | `-o` | `--output` | Output file name | `-o my.torrent` |
-| `-l` | `--piece-length` | Piece length as power of two: `2^n` bytes (15–28; default: auto) | `-l 20` (1 MiB pieces) |
+| `-l` | `--piece-length` | Exponent 15–28, or bytes with optional `K`/`M`/`G` (power of two, 32 KiB–256 MiB; default: auto) | `-l 20` or `-l 1M` |
 | `-p` | `--private` | Make torrent private | `-p` |
 | `-c` | `--comment` | Add comment | `-c "My torrent"` |
 | `-n` | `--name` | Set torrent name (default: basename; required with multiple targets / `--from-file` / `--stdin`) | `-n "Custom Name"` |
@@ -31,7 +31,9 @@ Where each `<target>` is a file or directory to include. Announce URLs are optio
 | Short | Long Option | Description | Example |
 |-------|------------|-------------|----------|
 | `-w` | `--web-seed` | Add web seed URLs | `-w http://direct.example.com/file` |
-| `-e` | `--exclude` | Exclude files matching basename or relative path | `-e "subdir/*.tmp"` |
+| `-e` | `--exclude` | Exclude files matching basename or relative path (fnmatch; wins over include) | `-e "subdir/*.tmp"` |
+| | `--include` | Only include files matching basename or relative path (fnmatch; dirs still walked) | `--include='*.dat'` |
+| | `--skip-hidden` | Skip basenames starting with `.` | `--skip-hidden` |
 | `-f` | `--force` | Overwrite output file | `-f` |
 | `-d` | `--no-date` | Don't write creation date | `--no-date` |
 | `-D` | `--no-created-by` | Don't write created by | `--no-created-by` |
@@ -42,11 +44,19 @@ Where each `<target>` is a file or directory to include. Announce URLs are optio
 | | `--no-follow-symlinks` | Skip symbolic links instead of following them | `--no-follow-symlinks` |
 | | `--max-files` | Refuse after *n* files (default 1000000) | `--max-files=1000` |
 | | `--max-bytes` | Refuse after *n* total bytes (0 = unlimited) | `--max-bytes=1073741824` |
+| | `--node` | Add DHT bootstrap node `host:port` (repeatable) | `--node=127.0.0.1:6881` |
 | | `--direct-io` | Opt-in O\_DIRECT for large files | `--direct-io` |
+| | `--io-uring` | Opt-in io\_uring piece reads (Linux + liburing) | `--io-uring` |
+| | `--io-uring-depth` | Ring depth 1–256 (default 32; requires `--io-uring`) | `--io-uring-depth=64` |
+| | `--io-uring-sqpoll` | Experimental `IORING_SETUP_SQPOLL` (requires `--io-uring`) | `--io-uring-sqpoll` |
+| | `--sha1` | Piece SHA-1 backend: `auto` (OpenSSL when linked), `openssl`, or `isal` (needs `USE_ISAL`) | `--sha1=isal` |
 
 ## Piece Length
 
-`-l` / `--piece-length` takes an **exponent** `n` such that the piece size is `2^n` bytes (not a byte count).
+`-l` / `--piece-length` accepts either:
+
+*   an **exponent** `15–28` → piece size `2^n` bytes (example: `-l 20` → 1 MiB), or
+*   a **byte size** that is a power of two in `[32 KiB, 256 MiB]`, with optional `K`/`M`/`G` (1024-based; examples: `-l 1M`, `-l 1048576`).
 
 The piece length is automatically chosen based on the total size when `-l` is omitted:
 
@@ -61,6 +71,25 @@ The piece length is automatically chosen based on the total size when `-l` is om
 | ≤ 3.2GB | 21 | 2 MiB |
 | ≤ 6.4GB | 22 | 4 MiB |
 | > 6.4GB | 23 | 8 MiB |
+
+## JSON summary
+
+With `--json` / `-j` / `-J`, a successful create prints one JSON object on stdout:
+
+| Field | Type | Meaning |
+|-------|------|---------|
+| `ok` | bool | always `true` on success |
+| `path` | string | output `.torrent` path |
+| `name` | string | torrent name |
+| `length` | number | total bytes |
+| `pieceLength` | number | piece length in bytes |
+| `pieces` | number | piece count |
+| `private` | bool | private flag |
+| `infoHash` | string | hex SHA-1 of the bencoded `info` dict |
+| `announce` | string\[] | flattened announce URLs |
+| `nodes` | object\[] | DHT bootstrap nodes `{host,port}` (may be empty) |
+
+Invalid UTF-8 bytes in string fields are escaped as `\u00XX`.
 
 ## Exit Status
 
@@ -131,4 +160,11 @@ mktorrent -a http://tracker.example.com/announce \
 
 ```bash
 mktorrent -n my-release -o out.torrent file1.iso file2.iso
+```
+
+9.  Human piece size, include filter, and DHT node:
+
+```bash
+mktorrent -l 1M --include '*.mkv' --skip-hidden \
+          --node 127.0.0.1:6881 -o out.torrent path/to/files/
 ```

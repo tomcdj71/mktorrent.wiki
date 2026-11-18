@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## \[Unreleased]
 
+### Added
+
+*   optional ISA-L Crypto SHA-1 for piece hashing (`--sha1=auto|openssl|isal`)
+
+### Changed
+
+*   document ISA-L backends, tmpfs CPU bench, and CMake `MKTORRENT_ISAL`
+
+## \[v1.7.1] - 2026-11-18
+
+### Fixed
+
+*   harden path walk, input caps, and large-file I/O
+
+### Changed
+
+*   document S2 security caps and mmap limits
+*   cover S2 caps, from-file overflow, and no-follow
+*   enable liburing builds and real deb Depends
+*   ignore local build-no-iou CMake tree
+
 ## \[v1.7.0] - 2026-11-18
 
 ### Added
@@ -29,7 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 *   cover thread bounds and -f truncation
 *   document --io-uring hashing and bench modes
 *   cover io\_uring benches and CLI parity
-*   add hash bench guide and io\_uring go/no-go gate
+*   add hash bench guide and io\_uring decision notes
 *   restore Linux pthread CPU affinity for hash workers
 *   record cold and warm cache hash benches
 *   add JSON hash throughput bench harness
@@ -372,24 +393,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 Initial release
 
-## Changes between v1.6.0 and v1.7.0
+## Changes between v1.7.0 and v1.7.1
 
-*   chore(release): v1.7.0
-*   fix: skip io\_uring tests when liburing is unavailable
-*   docs: add CLI security notes
-*   test: cover thread bounds and -f truncation
-*   fix: harden thread bounds, piece count, and force overwrite
-*   fix: reclaim io\_uring buffers safely on cancel
-*   docs: document --io-uring hashing and bench modes
-*   test: cover io\_uring benches and CLI parity
-*   feat: add opt-in io\_uring piece reader
-*   docs: add hash bench guide and io\_uring go/no-go gate
-*   perf: restore Linux pthread CPU affinity for hash workers
-*   test: record cold and warm cache hash benches
-*   test: add JSON hash throughput bench harness
-*   test: cover JSON errors, stdin lists, and relative excludes
-*   feat: add --stdin, NUL path lists, and relative --exclude matching
-*   feat: emit JSON error object on failure when --json is set
-*   fix: print verbose option dump on stderr before hashing
-*   fix: wait on hash queues until interrupt instead of 30s timeout
-*   refactor: remove dead AIO and prefetch paths from threaded hasher
+*   chore(release): v1.7.1
+*   docs: document S2 security caps and mmap limits
+*   test: cover S2 caps, from-file overflow, and no-follow
+*   ci: enable liburing builds and real deb Depends
+*   fix: harden path walk, input caps, and large-file I/O
+*   chore: ignore local build-no-iou CMake tree
