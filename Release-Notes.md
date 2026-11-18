@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## \[Unreleased]
 
+## \[v1.7.0] - 2026-11-18
+
+### Added
+
+*   add opt-in io\_uring piece reader
+*   add --stdin, NUL path lists, and relative --exclude matching
+*   emit JSON error object on failure when --json is set
+
+### Fixed
+
+*   skip io\_uring tests when liburing is unavailable
+*   harden thread bounds, piece count, and force overwrite
+*   reclaim io\_uring buffers safely on cancel
+*   print verbose option dump on stderr before hashing
+*   wait on hash queues until interrupt instead of 30s timeout
+
+### Changed
+
+*   add CLI security notes
+*   cover thread bounds and -f truncation
+*   document --io-uring hashing and bench modes
+*   cover io\_uring benches and CLI parity
+*   add hash bench guide and io\_uring go/no-go gate
+*   restore Linux pthread CPU affinity for hash workers
+*   record cold and warm cache hash benches
+*   add JSON hash throughput bench harness
+*   cover JSON errors, stdin lists, and relative excludes
+*   remove dead AIO and prefetch paths from threaded hasher
+
 ## \[v1.6.0] - 2026-11-17
 
 ### Added
@@ -343,13 +372,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 Initial release
 
-## Changes between v1.5.0 and v1.6.0
+## Changes between v1.6.0 and v1.7.0
 
-*   chore(release): v1.6.0
-*   ci: automate semver release from conventional commits
-*   ci: run the non-performance test suite on openssl+pthreads builds
-*   test: cover JSON, batch inputs, and updated exit codes
-*   feat: improve create UX, JSON summary, and CLI batch options
-*   docs: document piece-length exponent and align CLI references
-*   chore(ci): bump GitHub Actions to current majors
-*   feat: add optional JSON summary on create
+*   chore(release): v1.7.0
+*   fix: skip io\_uring tests when liburing is unavailable
+*   docs: add CLI security notes
+*   test: cover thread bounds and -f truncation
+*   fix: harden thread bounds, piece count, and force overwrite
+*   fix: reclaim io\_uring buffers safely on cancel
+*   docs: document --io-uring hashing and bench modes
+*   test: cover io\_uring benches and CLI parity
+*   feat: add opt-in io\_uring piece reader
+*   docs: add hash bench guide and io\_uring go/no-go gate
+*   perf: restore Linux pthread CPU affinity for hash workers
+*   test: record cold and warm cache hash benches
+*   test: add JSON hash throughput bench harness
+*   test: cover JSON errors, stdin lists, and relative excludes
+*   feat: add --stdin, NUL path lists, and relative --exclude matching
+*   feat: emit JSON error object on failure when --json is set
+*   fix: print verbose option dump on stderr before hashing
+*   fix: wait on hash queues until interrupt instead of 30s timeout
+*   refactor: remove dead AIO and prefetch paths from threaded hasher

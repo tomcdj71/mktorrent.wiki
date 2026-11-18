@@ -40,6 +40,8 @@ Where each `<target>` is a file or directory to include. Announce URLs are optio
 | | `--from-file` | Read target paths from a file (one per line) | `--from-file list.txt` |
 | | `--stdin` | Read target paths from stdin | `--stdin -n name` |
 | | `--no-follow-symlinks` | Skip symbolic links instead of following them | `--no-follow-symlinks` |
+| | `--max-files` | Refuse after *n* files (default 1000000) | `--max-files=1000` |
+| | `--max-bytes` | Refuse after *n* total bytes (0 = unlimited) | `--max-bytes=1073741824` |
 | | `--direct-io` | Opt-in O\_DIRECT for large files | `--direct-io` |
 
 ## Piece Length

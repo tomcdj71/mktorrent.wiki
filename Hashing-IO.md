@@ -3,7 +3,7 @@
 ## Default I/O policy
 
 *   **Buffered reads** with `posix_fadvise(SEQUENTIAL)` (and `WILLNEED` for large files).
-*   **mmap** for files at or above ~10 MiB (skipped when `--io-uring` is set).
+*   **mmap** for files at or above ~10 MiB and at most **4 GiB** (skipped when `--io-uring` is set; larger files use `read()`).
 *   **O\_DIRECT** only when `--direct-io` is passed (and the file is large enough). Warm page cache workloads are usually faster without O\_DIRECT.
 *   **io\_uring** only when `--io-uring` is passed (Linux build linked with liburing). Reads fill the existing piece-buffer queue so SHA-1 workers overlap with disk I/O. Never the default; keep only if cold benches show ≥15% gain vs buffered (see workspace `mktorrent-iouring-wave-plan.md`). Combinable with `--direct-io`.
 
