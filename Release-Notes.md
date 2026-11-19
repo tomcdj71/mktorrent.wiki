@@ -7,9 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 ## \[Unreleased]
 
+## \[v1.6.0] - 2026-11-19
+
+### Added
+
+*   extend create CLI, hashing backends, and I/O paths
+
 ### Changed
 
-*   batch ISA-L piece hashing in multi-buffer waves (auto stays OpenSSL)
+*   sync man and doc versions from CMakeLists
+*   tighten hashing throughput notes
+*   ignore local CMake and bench worktrees
+*   modernize workflows and add conventional-commit release helper
+*   refresh CLI, hashing, security, and packaging guides
+*   cover CLI, hashing backends, io\_uring, and bench harness
 
 ## \[v1.8.0] - 2026-11-18
 
@@ -84,21 +95,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 *   add JSON hash throughput bench harness
 *   cover JSON errors, stdin lists, and relative excludes
 *   remove dead AIO and prefetch paths from threaded hasher
-
-## \[v1.6.0] - 2026-11-17
-
-### Added
-
-*   improve create UX, JSON summary, and CLI batch options
-*   add optional JSON summary on create
-
-### Changed
-
-*   automate semver release from conventional commits
-*   run the non-performance test suite on openssl+pthreads builds
-*   cover JSON, batch inputs, and updated exit codes
-*   document piece-length exponent and align CLI references
-*   bump GitHub Actions to current majors
 
 ## \[v1.4.2] - 2025-04-09
 
