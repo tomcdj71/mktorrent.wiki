@@ -19,7 +19,7 @@ mktorrent is a **local CLI**: it reads paths you pass (or list via `--from-file`
 
 ## I/O limits
 
-*   Files larger than **4 GiB** are not `mmap`’d; the buffered/`--io-uring` read path is used instead.
+*   Default hashing uses buffered/`--io-uring` reads into piece buffers, or multi-thread zero-copy `mmap` views (`-t > 1`) without copying full pieces.
 *   Files larger than `off_t` can address are refused before open.
 
 ## Cryptography and dependencies

@@ -421,27 +421,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/).
 
 Initial release
 
-## Changes between v1.7.1 and v1.8.0
+## Changes between v1.4.5 and v1.5.0
 
-*   chore(release): v1.8.0
-*   ci: add openssl+pthreads ISA-L matrix cell
-*   docs: document optional ISA-L SHA-1 backends and benches
-*   test: cover --sha1 parity and sha1-isal bench modes
-*   feat: add optional ISA-L Crypto SHA-1 piece backend
-*   build: auto-detect optional isa-l\_crypto for piece SHA-1
-*   docs: align man, README, and guides with current CLI
-*   docs: drop plan/wave wording from hashing notes
-*   chore: ignore local build-no-ssl CMake tree
-*   docs: document io\_uring depth/SQPOLL and spot benches
-*   test: cover io\_uring knobs and optional bench modes
-*   feat: add opt-in io\_uring depth and SQPOLL knobs
-*   docs: record warm SHA-1 scaling NO-GO
-*   docs: record many-small-files open-ahead NO-GO
-*   docs: document include/skip-hidden and cover in CLI tests
-*   feat: add --include patterns and --skip-hidden
-*   test: cover -l 1M parity and DHT --node embedding
-*   docs: document --node and human -l sizes
-*   feat: add DHT nodes and human piece-length sizes
-*   test: cover S3 path encoding, pattern caps, and JSON UTF-8
-*   docs: document S3 force, SHA-1, and OpenSSL notes
-*   fix: close S3 path, pattern, and JSON gaps
+*   ci: enhance release notes for build automation
+*   docs: restore man page
+*   docs: change homepage URLs to reflect repository ownership change
+*   chore: bump mktorrent version to 1.5.0
+*   fix: version flag call and refactors basename usage
+*   fixe: CMake test target and bumps version to 1.4.6
+*   fix: remove libssl3 dependency
+*   docs: add instructions for building a Debian package using FPM
+*   doc: update broken badge

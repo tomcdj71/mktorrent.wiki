@@ -26,7 +26,7 @@ MKTorrent is a command-line utility for creating BitTorrent metainfo files on Li
 
 *   [Installation Guide](Installation-Guide) — build and package install
 *   [Command Line Options](Command-Line-Options) — full CLI reference
-*   [Hashing and I/O](Hashing-IO) — buffered / mmap / direct / io\_uring
+*   [Hashing and I/O](Hashing-IO) — buffered read / zero-copy mmap / direct / io\_uring
 *   [Security](Security) — threat model and input limits
 *   [Testing](Testing) — test suite and benches
 *   [Release Packages](Release-Packages) — package variants
