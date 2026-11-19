@@ -121,8 +121,8 @@ sudo cmake --install build
     *   From [releases page](https://github.com/tomcdj71/mktorrent/releases), or
     *   Using wget:
         ```bash
-        # Pick VERSION from the releases page (example: 1.7.0)
-        VERSION="1.7.0"
+        # Pick VERSION from the releases page (example: 1.5.0)
+        VERSION="1.5.0"
         OPENSSL="ON"
         PTHREADS="ON"
         wget "https://github.com/tomcdj71/mktorrent/releases/download/v${VERSION}/mktorrent_${VERSION}_openssl-${OPENSSL}_pthreads-${PTHREADS}-ubuntu-latest_amd64.deb"
